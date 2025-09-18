@@ -2,7 +2,7 @@ services:
   - type: web
     name: warp2api
     env: python
-    repo: https://github.com/yourusername/Warp2Api.git  # 替换为你的 GitHub 仓库地址
+    repo: https://github.com/huanghon/wap2api.git  # 替换为你的 GitHub 仓库地址
     region: oregon  # 或选择其他区域
     plan: starter  # 免费计划
     branch: master  # 或 main 分支
