@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: warp2api
+    env: python
+    repo: https://github.com/yourusername/Warp2Api.git  # 替换为你的 GitHub 仓库地址
+    region: oregon  # 或选择其他区域
+    plan: starter  # 免费计划
+    branch: master  # 或 main 分支
+    buildCommand: pip install -r requirements.txt
+    startCommand: chmod +x start_render.sh && ./start_render.sh
+    healthCheckPath: /healthz
+    envVars:
+      - key: API_TOKEN
+        sync: false  # 需要在 Render Dashboard 中手动设置
+      - key: WARP_REFRESH_TOKEN
+        sync: false  # 需要在 Render Dashboard 中手动设置
+      - key: WARP_JWT
+        sync: false  # 需要在 Render Dashboard 中手动设置
+      - key: W2A_VERBOSE
+        value: false
+      - key: NO_PROXY
+        value: 127.0.0.1,localhost

@@ -20,6 +20,13 @@ dependencies = [
 warp-server = "server:main"
 warp-openai = "openai_compat:main"
 
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["protobuf2openai", "warp2protobuf"]
+
 [[tool.uv.index]]
 url = "https://mirrors.ustc.edu.cn/pypi/simple"
 default = true
